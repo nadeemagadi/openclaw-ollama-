@@ -9,15 +9,23 @@ services:
       - OLLAMA_HOST=0.0.0.0:11434
     volumes:
       - ollama_data:/root/.ollama
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:11434/v1/models"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 5s
 
   openclaw:
+    image: alpine/openclaw:latest
     build:
       context: .
       dockerfile: Dockerfile.openclaw
     container_name: openclaw
     restart: unless-stopped
     depends_on:
-      - ollama
+      ollama:
+        condition: service_healthy
     ports:
       - "0.0.0.0:18789:18789"
     environment:
