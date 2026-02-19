@@ -1,0 +1,16 @@
+FROM openclaw:latest
+
+# Run as root to ensure we can write config and start the gateway
+USER root
+
+ENV DEBIAN_FRONTEND=noninteractive
+ENV OPENCLAW_GATEWAY_TOKEN=openclaw-local-token
+
+# Copy a ready-to-use OpenClaw config into the image (overridden by a volume if mounted)
+COPY openclaw.json /root/.openclaw/openclaw.json
+
+EXPOSE 18789
+
+# Default command: run the OpenClaw gateway in foreground so the container stays up.
+CMD ["openclaw", "gateway", "run", "--port", "18789", "--dev", "--allow-unconfigured", "--bind", "lan", "--token", "openclaw-local-token"]
+

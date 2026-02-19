@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "lastTouchedVersion": "2026.2.15",
+    "lastTouchedAt": "2026-02-17T00:00:00.000Z"
+  },
+  "agents": {
+    "defaults": {
+      "model": { "primary": "ollama/kimi-k2.5:cloud" }
+    }
+  },
+  "models": {
+    "providers": {
+      "ollama": {
+        "baseUrl": "http://ollama:11434",
+        "api": "ollama",
+        "apiKey": "ollama-local",
+        "models": []
+      }
+    }
+  },
+  "gateway": {
+    "mode": "local",
+    "port": 18789,
+    "bind": "lan",
+    "controlUi": { "enabled": true, "dangerouslyDisableDeviceAuth": true },
+    "auth": { "mode": "token", "token": "openclaw-local-token" },
+    "http": { "endpoints": { "responses": { "enabled": true } } }
+  },
+  "logging": {
+    "level": "info",
+    "consoleLevel": "info",
+    "file": "/tmp/openclaw/openclaw.log"
+  }
+}
+
