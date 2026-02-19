@@ -1,0 +1,8 @@
+{
+  "id": "applier",
+  "name": "ApplierAgent",
+  "description": "Handles submission to job postings (dry-run mode unless manual approval provided). Uses job-auto-apply skill.",
+  "skills": ["job-auto-apply"],
+  "triggers": {}
+}
+

@@ -1,0 +1,8 @@
+{
+  "id": "shortlist",
+  "name": "ShortlistAgent",
+  "description": "Filters and scores scraped job postings based on profile keywords and ranks top matches.",
+  "skills": ["arbiter","resume-builder"],
+  "triggers": {}
+}
+

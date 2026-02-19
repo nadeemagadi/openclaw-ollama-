@@ -1,0 +1,8 @@
+{
+  "id": "scraper",
+  "name": "ScraperAgent",
+  "description": "Scrapes job boards using the browse skill and extracts job postings (no external paid APIs).",
+  "skills": ["browse","web_fetch"],
+  "triggers": {}
+}
+

@@ -1,0 +1,10 @@
+{
+  "id": "lead",
+  "name": "LeadAgent",
+  "description": "Coordinator agent that orchestrates scraping, shortlisting, resume-building and application agents. Delegates tasks and monitors progress.",
+  "skills": ["arbiter","job-search","browse"],
+  "triggers": {
+    "cron": "@hourly"
+  }
+}
+

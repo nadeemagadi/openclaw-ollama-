@@ -1,0 +1,8 @@
+{
+  "id": "jobbot",
+  "name": "JobBot",
+  "description": "Background agent that searches jobs, shortlists, drafts CV/cover letters and waits for manual approval before applying.",
+  "skills": ["browse", "job-search", "resume-builder", "job-auto-apply", "arbiter"],
+  "triggers": { "cron": "@hourly" }
+}
+

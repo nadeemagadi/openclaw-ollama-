@@ -1,0 +1,8 @@
+{
+  "id": "resume",
+  "name": "ResumeAgent",
+  "description": "Generates tailored resumes and cover letters using the resume-builder skill.",
+  "skills": ["resume-builder"],
+  "triggers": {}
+}
+

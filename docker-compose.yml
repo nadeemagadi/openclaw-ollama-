@@ -1,14 +1,12 @@
-version: '3.8'
-
 services:
   ollama:
     image: ollama/ollama:latest
     container_name: ollama
     restart: unless-stopped
     ports:
-      - "8001:11434"   # host:container (Ollama API)
+      - "0.0.0.0:8001:11434"
     environment:
-      - OLLAMA_HOST=http://0.0.0.0:11434
+      - OLLAMA_HOST=0.0.0.0:11434
     volumes:
       - ollama_data:/root/.ollama
 
@@ -16,19 +14,19 @@ services:
     build:
       context: .
       dockerfile: Dockerfile.openclaw
-    image: nadeemahamed/openclaw:latest
     container_name: openclaw
     restart: unless-stopped
     depends_on:
       - ollama
     ports:
-      - "18789:18789"   # OpenClaw gateway UI/API
+      - "0.0.0.0:18789:18789"
     environment:
       - OLLAMA_BASE_URL=http://ollama:11434/v1
       - OLLAMA_API_KEY=ollama-local
       - OPENCLAW_GATEWAY_TOKEN=openclaw-local-token
     volumes:
       - openclaw_data:/root/.openclaw
+    shm_size: "512m"
 
 volumes:
   ollama_data:

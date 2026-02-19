@@ -5,12 +5,46 @@ USER root
 
 ENV DEBIAN_FRONTEND=noninteractive
 ENV OPENCLAW_GATEWAY_TOKEN=openclaw-local-token
+#
+# OpenClaw runtime image with browser automation (Playwright) and cron baked in.
+# This image is intended for production use where we build on the VPS.
+#
+# Note: keep config under /root/.openclaw (mounted by compose/volume) so runtime
+# configuration persists and can be overridden by volumes.
 
-# Copy a ready-to-use OpenClaw config into the image (overridden by a volume if mounted)
+# Install runtime deps, Node (for Playwright), cron, and browser dependencies.
+RUN apt-get update -y && \
+    apt-get install -y --no-install-recommends \
+      ca-certificates curl gnupg lsb-release apt-transport-https \
+      build-essential git python3 python3-pip cron \
+      fonts-liberation libnss3 libatk1.0-0 libatk-bridge2.0-0 libxss1 \
+      libasound2 libx11-xcb1 libgtk-3-0 libgbm1 libdrm2 libxcomposite1 libxdamage1 \
+      libxrandr2 libxcb1 libxkbcommon0 libwayland-client0 libwayland-server0 \
+      wget unzip \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install Node.js (required by Playwright tooling)
+RUN curl -fsSL https://deb.nodesource.com/setup_22.x | bash - && \
+    apt-get install -y nodejs && \
+    npm install -g npm@11.10.0 || true
+
+# Install Playwright CLI and browsers (with dependencies)
+RUN npm install -g playwright@1.40.0 || true && \
+    npx playwright install --with-deps || true
+
+# Install OpenClaw CLI globally
+RUN npm install -g openclaw@latest --unsafe-perm=true || true
+
+# Copy OpenClaw config (can be overridden by a volume)
 COPY openclaw.json /root/.openclaw/openclaw.json
+RUN mkdir -p /root/.openclaw/canvas /root/.openclaw/agents /root/.openclaw/skills
 
 EXPOSE 18789
 
+# Ensure cron is enabled and startable by container entrypoint
+RUN touch /var/log/lead_cron.log && chmod 644 /var/log/lead_cron.log
+
 # Default command: run the OpenClaw gateway in foreground so the container stays up.
-CMD ["openclaw", "gateway", "run", "--port", "18789", "--dev", "--allow-unconfigured", "--bind", "lan", "--token", "openclaw-local-token"]
+ENTRYPOINT ["openclaw"]
+CMD ["gateway","run","--port","18789","--dev","--allow-unconfigured","--bind","lan","--token","openclaw-local-token"]
 

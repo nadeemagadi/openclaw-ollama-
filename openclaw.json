@@ -1,7 +1,6 @@
 {
   "meta": {
-    "lastTouchedVersion": "2026.2.15",
-    "lastTouchedAt": "2026-02-17T00:00:00.000Z"
+    "lastTouchedVersion": "2026.2.17"
   },
   "agents": {
     "defaults": {
@@ -9,12 +8,37 @@
     }
   },
   "models": {
+    "mode": "merge",
     "providers": {
-      "ollama": {
-        "baseUrl": "http://ollama:11434",
+      "ollama_local": {
+        "baseUrl": "${OLLAMA_BASE_URL:-http://ollama:11434/v1}",
         "api": "ollama",
-        "apiKey": "ollama-local",
-        "models": []
+        "authHeader": false,
+        "apiKey": "${OLLAMA_API_KEY:-ollama-local}",
+        "models": [
+          {
+            "id": "kimi-k2.5:cloud",
+            "name": "Kimi K2.5 (Ollama local)",
+            "input": ["text"],
+            "contextWindow": 256000,
+            "maxTokens": 16384
+          }
+        ]
+      },
+      "ollama_fallback": {
+        "baseUrl": "${OLLAMA_FALLBACK_BASE_URL:-http://ollama:11434/v1}",
+        "api": "ollama",
+        "authHeader": false,
+        "apiKey": "${OLLAMA_FALLBACK_API_KEY:-ollama-local}",
+        "models": [
+          {
+            "id": "kimi-k2.5:cloud",
+            "name": "Kimi K2.5 (fallback)",
+            "input": ["text"],
+            "contextWindow": 256000,
+            "maxTokens": 16384
+          }
+        ]
       }
     }
   },
@@ -23,7 +47,7 @@
     "port": 18789,
     "bind": "lan",
     "controlUi": { "enabled": true, "dangerouslyDisableDeviceAuth": true },
-    "auth": { "mode": "token", "token": "openclaw-local-token" },
+    "auth": { "mode": "token", "token": "${OPENCLAW_GATEWAY_TOKEN:-openclaw-local-token}" },
     "http": { "endpoints": { "responses": { "enabled": true } } }
   },
   "logging": {
