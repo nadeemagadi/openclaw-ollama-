@@ -21,7 +21,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile.openclaw
-    container_name: openclaw
+    container_name: openclaw-
     restart: unless-stopped
     depends_on:
       ollama:
