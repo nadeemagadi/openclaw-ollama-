@@ -10,10 +10,10 @@
   "models": {
     "mode": "merge",
     "providers": {
-      "ollama_local": {
+      "ollama": {
         "baseUrl": "${OLLAMA_BASE_URL:-http://ollama:11434/v1}",
         "api": "ollama",
-        "authHeader": false,
+        "authHeader": true,
         "apiKey": "${OLLAMA_API_KEY:-ollama-local}",
         "models": [
           {
@@ -28,7 +28,7 @@
       "ollama_fallback": {
         "baseUrl": "${OLLAMA_FALLBACK_BASE_URL:-http://ollama:11434/v1}",
         "api": "ollama",
-        "authHeader": false,
+        "authHeader": true,
         "apiKey": "${OLLAMA_FALLBACK_API_KEY:-ollama-local}",
         "models": [
           {
