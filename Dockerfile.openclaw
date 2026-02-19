@@ -1,4 +1,4 @@
-FROM openclaw:latest
+FROM ollama/ollama:latest
 
 # Run as root to ensure we can write config and start the gateway
 USER root
